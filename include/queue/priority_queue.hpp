@@ -15,18 +15,23 @@
 namespace dispatcher::queue {
 
 class PriorityQueue {
-    // здесь ваш код
 public:
-    // explicit PriorityQueue(?);
+    explicit PriorityQueue(std::unordered_map<TaskPriority, QueueOptions> options);
 
-    void push(TaskPriority priority, std::function<void()> task);
+    void push(TaskPriority priority, DataType task);
     // block on pop until shutdown is called
     // after that return std::nullopt on empty queue
-    std::optional<std::function<void()>> pop();
+    [[nodiscard]] std::optional<DataType> pop();
 
     void shutdown();
 
     ~PriorityQueue();
+
+private:
+    std::unordered_map<TaskPriority, std::unique_ptr<IQueue>> queues_;
+    std::condition_variable cv_;
+    std::mutex mutex_;
+    bool active_;
 };
 
 }  // namespace dispatcher::queue

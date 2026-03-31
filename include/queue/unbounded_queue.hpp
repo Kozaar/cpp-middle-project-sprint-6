@@ -17,7 +17,7 @@ public:
     ~UnboundedQueue() override = default;
 
 private:
-    std::queue<DataType> q_;
+    std::queue<DataType> queue_;
     std::mutex mutex_;
 };
 
