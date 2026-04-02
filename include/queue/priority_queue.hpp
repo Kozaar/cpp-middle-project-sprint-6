@@ -16,7 +16,7 @@ namespace dispatcher::queue {
 
 class PriorityQueue {
 public:
-    explicit PriorityQueue(std::unordered_map<TaskPriority, QueueOptions> options);
+    explicit PriorityQueue(const std::unordered_map<TaskPriority, QueueOptions> &options);
 
     void push(TaskPriority priority, DataType task);
     // block on pop until shutdown is called
