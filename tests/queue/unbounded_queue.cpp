@@ -28,7 +28,6 @@ TEST(UnboundedQueueCheck, PushPopCheck) {
     auto func = queue.try_pop();
     ASSERT_TRUE(func.has_value());
 
-    // void (*raw_ptr)() = func.value().target<void (*)()>();
     auto raw_ptr = *func.value().target<void (*)()>();
     ASSERT_EQ(raw_ptr, &TestTask);
 
