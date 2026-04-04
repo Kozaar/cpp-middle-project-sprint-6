@@ -27,6 +27,9 @@ PriorityQueue::PriorityQueue(const std::unordered_map<TaskPriority, QueueOptions
 
 void PriorityQueue::push(TaskPriority priority, DataType task) {
     std::unique_lock lock(mutex_);
+    if (!active_) {
+        return;
+    }
     auto it = queues_.find(priority);
     if (it == queues_.end()) {
         std::string msg = "Not found queue for priority " + std::to_string(static_cast<int>(priority));
@@ -49,7 +52,7 @@ std::optional<DataType> PriorityQueue::pop() {
         return false;
     };
 
-    cv_.wait(lock, [&] { return !active_ || getTask(); });
+    cv_.wait(lock, [&] { return getTask() || !active_; });
 
     return task;
 }

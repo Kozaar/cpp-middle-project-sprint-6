@@ -20,8 +20,6 @@ public:
 private:
     std::queue<DataType> queue_;
     std::mutex mutex_;
-    // std::condition_variable not_empty_;
-    // std::condition_variable not_full_;
     std::condition_variable not_full_;
 
     size_t capacity_;

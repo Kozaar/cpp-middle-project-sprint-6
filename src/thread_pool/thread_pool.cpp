@@ -3,7 +3,7 @@
 
 namespace dispatcher::thread_pool {
 
-ThreadPool::ThreadPool(std::shared_ptr<queue::PriorityQueue> queue, size_t threadCount) {
+ThreadPool::ThreadPool(std::shared_ptr<queue::PriorityQueue> queue, size_t threadCount) : tasks_(queue) {
     workers_.reserve(threadCount);
     for (size_t i = 0; i < threadCount; ++i) {
         workers_.emplace_back(&ThreadPool::Worker, this);
