@@ -9,7 +9,7 @@
 
 namespace dispatcher::queue {
 
-PriorityQueue::PriorityQueue(const std::unordered_map<TaskPriority, QueueOptions> &options) : active_(true) {
+PriorityQueue::PriorityQueue(const PriorityOptions &options) : active_(true) {
     if (options.empty()) {
         throw std::invalid_argument("At least 1 queue priority must be passed for priority queue");
     }
@@ -37,6 +37,9 @@ void PriorityQueue::push(TaskPriority priority, DataType task) {
     }
 
     it->second->push(std::move(task));
+
+    lock.unlock();
+    cv_.notify_one();
 }
 
 std::optional<DataType> PriorityQueue::pop() {

@@ -10,13 +10,14 @@
 #include <mutex>
 #include <optional>
 #include <stdexcept>
-#include <unordered_map>
 
 namespace dispatcher::queue {
 
+using PriorityOptions = std::map<TaskPriority, QueueOptions>;
+
 class PriorityQueue {
 public:
-    explicit PriorityQueue(const std::unordered_map<TaskPriority, QueueOptions> &options);
+    explicit PriorityQueue(const PriorityOptions &options);
 
     void push(TaskPriority priority, DataType task);
     // block on pop until shutdown is called
@@ -28,7 +29,7 @@ public:
     ~PriorityQueue();
 
 private:
-    std::unordered_map<TaskPriority, std::unique_ptr<IQueue>> queues_;
+    std::map<TaskPriority, std::unique_ptr<IQueue>> queues_;
     std::condition_variable cv_;
     std::mutex mutex_;
     bool active_;

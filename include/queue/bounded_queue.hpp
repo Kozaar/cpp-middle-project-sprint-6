@@ -1,6 +1,5 @@
 #pragma once
 #include "queue/queue.hpp"
-#include <atomic>
 #include <condition_variable>
 #include <mutex>
 #include <queue>
@@ -23,7 +22,7 @@ private:
     std::condition_variable not_full_;
 
     size_t capacity_;
-    std::atomic_bool active_;
+    bool active_;
 };
 
 }  // namespace dispatcher::queue

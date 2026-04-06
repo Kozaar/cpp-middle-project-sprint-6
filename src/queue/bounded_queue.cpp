@@ -32,6 +32,8 @@ std::optional<DataType> BoundedQueue::try_pop() {
 
     DataType result = std::move(queue_.front());
     queue_.pop();
+    lock.unlock();
+    not_full_.notify_one();
 
     return result;
 }

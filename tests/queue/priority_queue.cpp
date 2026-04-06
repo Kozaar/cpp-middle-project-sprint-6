@@ -13,8 +13,8 @@ namespace dq = dispatcher::queue;
 
 namespace {
 
-std::unordered_map<d::TaskPriority, dq::QueueOptions> defaultOptions = {
-    {d::TaskPriority::High, {.bounded = true, .capacity = 1}}, {d::TaskPriority::Normal, {.bounded = false}}};
+const dq::PriorityOptions defaultOptions = {{d::TaskPriority::High, {.bounded = true, .capacity = 1}},
+                                            {d::TaskPriority::Normal, {.bounded = false}}};
 
 void TestTask() {}
 void PriorityTestTask() {}
@@ -24,8 +24,8 @@ void PriorityTestTask() {}
 TEST(PriorityQueueCheck, ConstructorSuccessCheck) { EXPECT_NO_THROW(dq::PriorityQueue queue(defaultOptions)); }
 
 TEST(PriorityQueueCheck, ConstructorFailCheck) {
-    std::unordered_map<d::TaskPriority, dq::QueueOptions> badOptions = {
-        {d::TaskPriority::High, {.bounded = true, .capacity = 0}}, {d::TaskPriority::Normal, {.bounded = false}}};
+    const dq::PriorityOptions badOptions = {{d::TaskPriority::High, {.bounded = true, .capacity = 0}},
+                                            {d::TaskPriority::Normal, {.bounded = false}}};
 
     EXPECT_THROW(dq::PriorityQueue queue({}), std::invalid_argument);
     EXPECT_THROW(dq::PriorityQueue queue(badOptions), std::invalid_argument);

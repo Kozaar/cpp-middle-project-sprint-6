@@ -1,4 +1,6 @@
 #include "thread_pool/thread_pool.hpp"
+#include <exception>
+#include <logger.hpp>
 #include <optional>
 
 namespace dispatcher::thread_pool {
@@ -25,7 +27,13 @@ void ThreadPool::Worker() {
         if (!task) {
             return;
         }
-        (*task)();
+        try {
+            (*task)();
+        } catch (std::exception &e) {
+            Logger::Get().Log(std::string("Exception occurred while executing task: ") + e.what());
+        } catch (...) {
+            Logger::Get().Log("An unknown exception occurred while executing task");
+        }
     }
 }
 

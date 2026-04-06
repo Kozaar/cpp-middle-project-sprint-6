@@ -10,9 +10,9 @@ namespace dispatcher {
 
 class TaskDispatcher {
 public:
-    TaskDispatcher(const size_t thread_count, const std::unordered_map<TaskPriority, queue::QueueOptions> &options = {
-                                                  {TaskPriority::High, {.bounded = true, .capacity = 1000}},
-                                                  {TaskPriority::Normal, {.bounded = false}}});
+    TaskDispatcher(const size_t thread_count,
+                   const queue::PriorityOptions &options = {{TaskPriority::High, {.bounded = true, .capacity = 1000}},
+                                                            {TaskPriority::Normal, {.bounded = false}}});
 
     void schedule(TaskPriority priority, queue::DataType task);
     ~TaskDispatcher();
